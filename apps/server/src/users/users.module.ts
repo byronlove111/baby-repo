@@ -4,9 +4,10 @@ import { UsersService } from "./application/users.service";
 import { UserRepository } from "./infrastructure/user.repository";
 import { USER_REPOSITORY_TOKEN } from "./domain/user.repository.interface";
 import { PrismaModule } from "../prisma/prisma.module";
+import { ProgressModule } from "../progress/progress.module";
 
 @Module({
-  imports: [PrismaModule],
+  imports: [PrismaModule, ProgressModule],
   controllers: [UsersController],
   providers: [
     UsersService,

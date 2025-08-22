@@ -2,6 +2,8 @@ import { User as PrismaUser, Prisma } from "@prisma/client";
 import { CreateUserDto } from "../application/dto/create-user.dto";
 import { UpdateUserDto } from "../application/dto/update-user.dto";
 
+export const USER_REPOSITORY_TOKEN = Symbol('USER_REPOSITORY_TOKEN');
+
 export interface IUserRepository {
   create(data: CreateUserDto): Promise<PrismaUser>;
   findById(
@@ -31,6 +33,3 @@ export interface IUserRepository {
   exists(id: number): Promise<boolean>;
   emailExists(email: string, excludeId?: number): Promise<boolean>;
 }
-
-export const USER_REPOSITORY_TOKEN = Symbol("USER_REPOSITORY_TOKEN");
-

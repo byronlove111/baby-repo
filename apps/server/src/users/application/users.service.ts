@@ -4,12 +4,16 @@ import {
   NotFoundException,
   BadRequestException,
   Inject,
+  OnModuleInit,
 } from "@nestjs/common";
-import { IUserRepository } from "../domain/user.repository.interface";
-import { USER_REPOSITORY_TOKEN } from "../domain/user.repository.interface";
+import { IUserRepository, USER_REPOSITORY_TOKEN } from "../domain/user.repository.interface";
+import { IProgressTracker, UserProgress, PROGRESS_TRACKER_TOKEN } from "../../progress/domain/progress-tracker.interface";
+import { getRegisteredProgressItems } from "../../progress/domain/track-progress.decorator";
 import { CreateUserDto } from "./dto/create-user.dto";
 import { UpdateUserDto } from "./dto/update-user.dto";
 import { User as PrismaUser } from "@prisma/client";
+// 🎯 Import de l'entité User pour déclencher les decorators
+import "../domain/user.entity";
 
 export interface UserSearchFilters {
   city?: string;
@@ -28,11 +32,27 @@ export interface PaginationOptions {
 }
 
 @Injectable()
-export class UsersService {
+export class UsersService implements OnModuleInit {
   constructor(
     @Inject(USER_REPOSITORY_TOKEN)
     private readonly userRepository: IUserRepository,
+    @Inject(PROGRESS_TRACKER_TOKEN)
+    private readonly progressTracker: IProgressTracker
   ) {}
+
+  /**
+   * 🎯 MAGIE AU BOOT ! 
+   * Récupère tous les items auto-enregistrés par les decorators
+   * et les injecte dans le tracker de progress
+   */
+  onModuleInit() {
+    const registeredItems = getRegisteredProgressItems();
+    console.log(`🚀 Initializing progress tracker with ${registeredItems.length} auto-registered items:`);
+    
+    registeredItems.forEach(item => {
+      this.progressTracker.registerItem(item);
+    });
+  }
 
   async create(createUserDto: CreateUserDto): Promise<PrismaUser> {
     // Vérifier si l'email existe déjà
@@ -129,6 +149,8 @@ export class UsersService {
       totalPages: Math.ceil(total / limit),
     };
   }
+
+
 
   async findById(id: number): Promise<PrismaUser> {
     const user = await this.userRepository.findById(id, { posts: true });
@@ -234,6 +256,20 @@ export class UsersService {
 
   async updateLastLogin(id: number): Promise<PrismaUser> {
     return this.userRepository.updateLastLogin(id);
+  }
+
+  /**
+   * 🎯 CALCUL AUTOMATIQUE DU PROGRESS !
+   * Utilise le système de decorators auto-enregistrés
+   * pour calculer le pourcentage de completion du profil
+   */
+  async getUserProgress(userId: number): Promise<UserProgress> {
+    const user = await this.userRepository.findById(userId);
+    if (!user) {
+      throw new NotFoundException(`Utilisateur avec l'ID ${userId} non trouvé`);
+    }
+
+    return this.progressTracker.calculateProgress(user);
   }
 
   private calculateAge(birthDate: Date): number {
