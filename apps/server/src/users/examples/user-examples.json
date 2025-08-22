@@ -1,0 +1,30 @@
+{
+  "createUser": {
+    "email": "john.doe@example.com",
+    "firstName": "John",
+    "lastName": "Doe",
+    "dateOfBirth": "1990-05-15",
+    "phone": "0123456789",
+    "address": "123 Rue de la Paix",
+    "city": "Paris",
+    "postalCode": "75001",
+    "country": "France",
+    "profession": "Développeur",
+    "company": "TechCorp",
+    "bio": "Passionné de technologies et d'innovation",
+    "website": "https://johndoe.dev",
+    "language": "fr",
+    "timezone": "Europe/Paris",
+    "newsletter": true
+  },
+  "createUserMinimal": {
+    "email": "jane.smith@example.com",
+    "firstName": "Jane",
+    "lastName": "Smith"
+  },
+  "updateUser": {
+    "bio": "Bio mise à jour",
+    "profession": "Lead Developer",
+    "isVerified": true
+  }
+}
