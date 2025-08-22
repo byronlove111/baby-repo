@@ -1,10 +1,12 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../../prisma/prisma.service';
-import { CreateUserDto, UpdateUserDto } from '../dto';
+import { CreateUserDto } from '../application/dto/create-user.dto';
+import { UpdateUserDto } from '../application/dto/update-user.dto';
+import { IUserRepository } from '../domain/user.repository.interface';
 import { Prisma, User as PrismaUser } from '@prisma/client';
 
 @Injectable()
-export class UserRepository {
+export class UserRepository implements IUserRepository {
   constructor(private readonly prisma: PrismaService) {}
 
   async create(data: CreateUserDto): Promise<PrismaUser> {

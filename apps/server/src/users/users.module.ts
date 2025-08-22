@@ -1,13 +1,20 @@
-import { Module } from '@nestjs/common';
-import { UsersController } from './users.controller';
-import { UsersService } from './users.service';
-import { UserRepository } from './repositories';
-import { PrismaModule } from '../prisma/prisma.module';
+import { Module } from "@nestjs/common";
+import { UsersController } from "./presentation/users.controller";
+import { UsersService } from "./application/users.service";
+import { UserRepository } from "./infrastructure/user.repository";
+import { USER_REPOSITORY_TOKEN } from "./domain/user.repository.interface";
+import { PrismaModule } from "../prisma/prisma.module";
 
 @Module({
   imports: [PrismaModule],
   controllers: [UsersController],
-  providers: [UsersService, UserRepository],
-  exports: [UsersService, UserRepository],
+  providers: [
+    UsersService,
+    {
+      provide: USER_REPOSITORY_TOKEN,
+      useClass: UserRepository,
+    },
+  ],
+  exports: [UsersService, USER_REPOSITORY_TOKEN],
 })
 export class UsersModule {}

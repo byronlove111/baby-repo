@@ -9,7 +9,7 @@ import {
   Matches,
   IsIn,
   ValidateIf,
-} from 'class-validator';
+} from "class-validator";
 
 export class CreateUserDto {
   @IsEmail()
@@ -31,7 +31,7 @@ export class CreateUserDto {
   @ValidateIf((o) => o.phone && o.phone.length > 0)
   @IsString()
   @Matches(/^(\+33|0)[1-9](\d{8})$/, {
-    message: 'Le numéro de téléphone doit être au format français valide',
+    message: "Le numéro de téléphone doit être au format français valide",
   })
   phone?: string;
 
@@ -39,47 +39,59 @@ export class CreateUserDto {
   @IsOptional()
   @ValidateIf((o) => o.address && o.address.length > 0)
   @IsString()
-  @Length(5, 200, { message: 'L\'adresse doit contenir entre 5 et 200 caractères' })
+  @Length(5, 200, {
+    message: "L'adresse doit contenir entre 5 et 200 caractères",
+  })
   address?: string;
 
   @IsOptional()
   @ValidateIf((o) => o.city && o.city.length > 0)
   @IsString()
-  @Length(2, 100, { message: 'La ville doit contenir entre 2 et 100 caractères' })
+  @Length(2, 100, {
+    message: "La ville doit contenir entre 2 et 100 caractères",
+  })
   city?: string;
 
   @IsOptional()
   @ValidateIf((o) => o.postalCode && o.postalCode.length > 0)
   @IsString()
   @Matches(/^\d{5}$/, {
-    message: 'Le code postal doit contenir 5 chiffres',
+    message: "Le code postal doit contenir 5 chiffres",
   })
   postalCode?: string;
 
   @IsOptional()
   @ValidateIf((o) => o.country && o.country.length > 0)
   @IsString()
-  @Length(2, 100, { message: 'Le pays doit contenir entre 2 et 100 caractères' })
+  @Length(2, 100, {
+    message: "Le pays doit contenir entre 2 et 100 caractères",
+  })
   country?: string;
 
   // Informations professionnelles
   @IsOptional()
   @ValidateIf((o) => o.profession && o.profession.length > 0)
   @IsString()
-  @Length(2, 100, { message: 'La profession doit contenir entre 2 et 100 caractères' })
+  @Length(2, 100, {
+    message: "La profession doit contenir entre 2 et 100 caractères",
+  })
   profession?: string;
 
   @IsOptional()
   @ValidateIf((o) => o.company && o.company.length > 0)
   @IsString()
-  @Length(2, 100, { message: 'L\'entreprise doit contenir entre 2 et 100 caractères' })
+  @Length(2, 100, {
+    message: "L'entreprise doit contenir entre 2 et 100 caractères",
+  })
   company?: string;
 
   // Informations personnelles
   @IsOptional()
   @ValidateIf((o) => o.bio && o.bio.length > 0)
   @IsString()
-  @Length(10, 500, { message: 'La biographie doit contenir entre 10 et 500 caractères' })
+  @Length(10, 500, {
+    message: "La biographie doit contenir entre 10 et 500 caractères",
+  })
   bio?: string;
 
   @IsOptional()
@@ -94,7 +106,7 @@ export class CreateUserDto {
 
   // Préférences
   @IsOptional()
-  @IsIn(['fr', 'en', 'es', 'de', 'it'])
+  @IsIn(["fr", "en", "es", "de", "it"])
   language?: string;
 
   @IsOptional()
@@ -105,3 +117,4 @@ export class CreateUserDto {
   @IsBoolean()
   newsletter?: boolean;
 }
+

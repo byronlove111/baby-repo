@@ -13,8 +13,9 @@ import {
   ValidationPipe,
   UsePipes,
 } from '@nestjs/common';
-import { UsersService, UserSearchFilters, PaginationOptions } from './users.service';
-import { CreateUserDto, UpdateUserDto } from './dto';
+import { UsersService, UserSearchFilters, PaginationOptions } from '../application/users.service';
+import { CreateUserDto } from '../application/dto/create-user.dto';
+import { UpdateUserDto } from '../application/dto/update-user.dto';
 import { User as PrismaUser } from '@prisma/client';
 
 @Controller('api/users')
