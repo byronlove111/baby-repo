@@ -119,6 +119,9 @@ prisma/migrations/
 dist/
 build/
 
+# Turborepo
+.turbo/
+
 # Logs
 logs
 *.log

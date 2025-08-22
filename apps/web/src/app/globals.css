@@ -3,64 +3,13 @@
 @theme {
   --color-background: oklch(100% 0 0);
   --color-foreground: oklch(9% 0.024 285.82);
-  --color-card: oklch(100% 0 0);
-  --color-card-foreground: oklch(9% 0.024 285.82);
-  --color-popover: oklch(100% 0 0);
-  --color-popover-foreground: oklch(9% 0.024 285.82);
   --color-primary: oklch(60% 0.18 240);
   --color-primary-foreground: oklch(98% 0.013 286.62);
-  --color-secondary: oklch(96% 0.013 286.62);
-  --color-secondary-foreground: oklch(9% 0.024 285.82);
-  --color-muted: oklch(96% 0.013 286.62);
-  --color-muted-foreground: oklch(47% 0.019 279.85);
-  --color-accent: oklch(96% 0.013 286.62);
-  --color-accent-foreground: oklch(9% 0.024 285.82);
-  --color-destructive: oklch(60% 0.18 0);
-  --color-destructive-foreground: oklch(98% 0.013 286.62);
   --color-border: oklch(91% 0.031 285.66);
-  --color-input: oklch(91% 0.031 285.66);
-  --color-ring: oklch(60% 0.18 240);
   --radius: 0.5rem;
 }
 
-.dark {
-  --color-background: oklch(9% 0.024 285.82);
-  --color-foreground: oklch(98% 0.013 286.62);
-  --color-card: oklch(9% 0.024 285.82);
-  --color-card-foreground: oklch(98% 0.013 286.62);
-  --color-popover: oklch(9% 0.024 285.82);
-  --color-popover-foreground: oklch(98% 0.013 286.62);
-  --color-primary: oklch(70% 0.18 240);
-  --color-primary-foreground: oklch(9% 0.024 285.82);
-  --color-secondary: oklch(18% 0.039 285.94);
-  --color-secondary-foreground: oklch(98% 0.013 286.62);
-  --color-muted: oklch(18% 0.039 285.94);
-  --color-muted-foreground: oklch(65% 0.025 285.75);
-  --color-accent: oklch(18% 0.039 285.94);
-  --color-accent-foreground: oklch(98% 0.013 286.62);
-  --color-destructive: oklch(30% 0.18 0);
-  --color-destructive-foreground: oklch(98% 0.013 286.62);
-  --color-border: oklch(18% 0.039 285.94);
-  --color-input: oklch(18% 0.039 285.94);
-  --color-ring: oklch(94% 0.093 285.75);
-}
-
-* {
-  border-color: var(--color-border);
-}
 body {
-  background-color: var(--color-background);
+  background-color: #f9fafb;
   color: var(--color-foreground);
-}
-
-/* Custom styles pour le gradient background */
-.gradient-bg {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  min-height: 100vh;
-}
-
-.glass-card {
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
 }

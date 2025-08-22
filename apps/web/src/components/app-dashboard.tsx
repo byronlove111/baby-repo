@@ -1,41 +1,20 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { UserRegistrationForm } from "@/components/user-registration-form"
-import { UserList } from "@/components/user-list"
 import { User } from "@/types/user"
-import { Plus, Users, UserCheck, Activity } from "lucide-react"
 
 export function AppDashboard() {
   const [users, setUsers] = useState<User[]>([])
-  const [loading, setLoading] = useState(true)
-  const [backendStatus, setBackendStatus] = useState<string>("")
   const [showForm, setShowForm] = useState(false)
-
-  const fetchBackendStatus = async () => {
-    try {
-      const res = await fetch("http://localhost:3001/api")
-      const data = await res.json()
-      setBackendStatus(data.message || "Backend connecté!")
-    } catch (err) {
-      setBackendStatus("Backend non connecté")
-    }
-  }
 
   const fetchUsers = async () => {
     try {
       const res = await fetch("http://localhost:3001/api/users")
       if (res.ok) {
         const data = await res.json()
-        // Si la réponse est paginée
-        if (data.users) {
-          setUsers(data.users)
-        } else {
-          setUsers(data)
-        }
+        setUsers(data.users || data)
       }
     } catch (err) {
       console.error("Erreur lors de la récupération des utilisateurs:", err)
@@ -48,163 +27,64 @@ export function AppDashboard() {
   }
 
   useEffect(() => {
-    const init = async () => {
-      await fetchBackendStatus()
-      await fetchUsers()
-      setLoading(false)
-    }
-    init()
+    fetchUsers()
   }, [])
 
-  const isBackendConnected = !backendStatus.includes("non")
-
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 dark:from-gray-900 dark:via-blue-900 dark:to-indigo-900">
-      <div className="container mx-auto px-4 py-8">
-        {/* Header */}
-        <div className="text-center mb-8">
-          <h1 className="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600 mb-4">
-            🍊 Baby Chataigne
-          </h1>
-          <p className="text-lg text-muted-foreground">
-            Un monorepo moderne avec Next.js + NestJS + Prisma
-          </p>
+    <div className="container mx-auto px-4 py-8 max-w-2xl">
+      <div className="text-center mb-8">
+        <h1 className="text-3xl font-bold mb-2">🍊 Baby Chataigne</h1>
+        <p className="text-gray-600">Gestion d&apos;utilisateurs</p>
+      </div>
+
+      <div className="mb-6 text-center">
+        <Button 
+          onClick={() => setShowForm(!showForm)}
+          className="mb-4"
+        >
+          {showForm ? "Annuler" : "Ajouter un utilisateur"}
+        </Button>
+      </div>
+
+      {showForm && (
+        <div className="mb-8">
+          <UserRegistrationForm onSuccess={handleUserCreated} />
         </div>
+      )}
 
-        {/* Status Card */}
-        <Card className="mb-8">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Activity className="h-5 w-5" />
-              Statut du Backend
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="flex items-center gap-2">
-              <Badge variant={isBackendConnected ? "default" : "destructive"}>
-                {isBackendConnected ? "Connecté" : "Déconnecté"}
-              </Badge>
-              <span className="text-sm text-muted-foreground">{backendStatus}</span>
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Stats Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Total Utilisateurs</CardTitle>
-              <Users className="h-4 w-4 text-muted-foreground" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold">{users.length}</div>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Utilisateurs Vérifiés</CardTitle>
-              <UserCheck className="h-4 w-4 text-muted-foreground" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold">
-                {users.filter(user => user.isVerified).length}
+      <div className="space-y-4">
+        <h2 className="text-xl font-semibold">Utilisateurs ({users.length})</h2>
+        {users.length === 0 ? (
+          <p className="text-gray-500 text-center py-8">Aucun utilisateur pour le moment</p>
+        ) : (
+          <div className="space-y-2">
+            {users.map((user) => (
+              <div key={user.id} className="border rounded-lg p-4 bg-white shadow-sm">
+                <div className="flex justify-between items-start mb-2">
+                  <div>
+                    <h3 className="font-medium">{user.firstName} {user.lastName}</h3>
+                    <p className="text-sm text-gray-600">{user.email}</p>
+                  </div>
+                  <div className="text-xs text-gray-400">
+                    {new Date(user.createdAt).toLocaleDateString()}
+                  </div>
+                </div>
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs text-gray-500">
+                  {user.phone && <div>📞 {user.phone}</div>}
+                  {user.city && <div>📍 {user.city}</div>}
+                  {user.profession && <div>💼 {user.profession}</div>}
+                  {user.company && <div>🏢 {user.company}</div>}
+                  {user.website && <div>🌐 <a href={user.website} target="_blank" rel="noopener noreferrer" className="text-blue-500 hover:underline">{user.website}</a></div>}
+                </div>
+                
+                {user.bio && (
+                  <p className="text-sm text-gray-600 mt-2 italic">{user.bio}</p>
+                )}
               </div>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Utilisateurs Actifs</CardTitle>
-              <Activity className="h-4 w-4 text-muted-foreground" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold">
-                {users.filter(user => user.isActive).length}
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-
-        {/* Action Button */}
-        <div className="flex justify-center mb-8">
-          <Button 
-            onClick={() => setShowForm(!showForm)}
-            size="lg"
-            className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
-          >
-            <Plus className="h-5 w-5 mr-2" />
-            {showForm ? "Masquer le formulaire" : "Créer un nouvel utilisateur"}
-          </Button>
-        </div>
-
-        {/* Registration Form */}
-        {showForm && (
-          <div className="mb-8">
-            <UserRegistrationForm onSuccess={handleUserCreated} />
+            ))}
           </div>
         )}
-
-        {/* Users List */}
-        {loading ? (
-          <Card>
-            <CardContent className="flex items-center justify-center py-16">
-              <div className="text-center">
-                <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
-                <p className="text-muted-foreground">Chargement des utilisateurs...</p>
-              </div>
-            </CardContent>
-          </Card>
-        ) : (
-          <UserList users={users} />
-        )}
-
-        {/* Features Section */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mt-12">
-          <Card className="text-center">
-            <CardHeader>
-              <CardTitle className="text-lg">⚡ Turborepo</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <CardDescription>
-                Monorepo optimisé avec caching intelligent
-              </CardDescription>
-            </CardContent>
-          </Card>
-
-          <Card className="text-center">
-            <CardHeader>
-              <CardTitle className="text-lg">🔄 Next.js</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <CardDescription>
-                Frontend moderne avec App Router
-              </CardDescription>
-            </CardContent>
-          </Card>
-
-          <Card className="text-center">
-            <CardHeader>
-              <CardTitle className="text-lg">🏗️ NestJS</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <CardDescription>
-                Backend robuste et scalable
-              </CardDescription>
-            </CardContent>
-          </Card>
-
-          <Card className="text-center">
-            <CardHeader>
-              <CardTitle className="text-lg">💾 Prisma</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <CardDescription>
-                ORM type-safe pour la base de données
-              </CardDescription>
-            </CardContent>
-          </Card>
-        </div>
       </div>
     </div>
   )
